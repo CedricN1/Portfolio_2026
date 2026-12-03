@@ -26,6 +26,99 @@
 	<script src="js/modernizr.js"></script>
 	<script src="js/pace.min.js"></script>
 
+   <!-- Portfolio Carousel Styles -->
+   <style>
+   .portfolio-slider .folio-item {
+       text-align: center;
+       padding: 20px;
+   }
+   .portfolio-slider .item-wrap {
+       position: relative;
+       overflow: hidden;
+       display: inline-block;
+       max-width: 800px;
+       width: 100%;
+   }
+   .portfolio-slider .item-wrap img {
+       width: 100%;
+       height: auto;
+       max-height: 600px;
+       object-fit: contain;
+       background: #f5f5f5;
+       display: block;
+   }
+   .portfolio-slider .overlay {
+       position: absolute;
+       top: 0;
+       left: 0;
+       right: 0;
+       bottom: 0;
+       background: rgba(0, 0, 0, 0.7);
+       opacity: 0;
+       transition: opacity 0.3s ease;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+   }
+   .portfolio-slider .item-wrap:hover .overlay {
+       opacity: 1;
+   }
+   .portfolio-slider .folio-item-table {
+       display: table;
+       width: 100%;
+       height: 100%;
+   }
+   .portfolio-slider .folio-item-cell {
+       display: table-cell;
+       vertical-align: middle;
+       text-align: center;
+       color: #fff;
+   }
+   .portfolio-slider .folio-title {
+       font-size: 24px;
+       margin-bottom: 10px;
+       color: #fff;
+   }
+   .portfolio-slider .folio-types {
+       display: block;
+       font-size: 14px;
+       color: rgba(255, 255, 255, 0.8);
+   }
+   .owl-carousel .owl-nav button.owl-next,
+   .owl-carousel .owl-nav button.owl-prev {
+       position: absolute;
+       top: 50%;
+       transform: translateY(-50%);
+       background: rgba(0, 0, 0, 0.5) !important;
+       color: #fff !important;
+       border-radius: 50%;
+       width: 50px;
+       height: 50px;
+       line-height: 50px;
+       font-size: 20px;
+   }
+   .owl-carousel .owl-nav button.owl-prev {
+       left: 20px;
+   }
+   .owl-carousel .owl-nav button.owl-next {
+       right: 20px;
+   }
+   .owl-carousel .owl-nav button.owl-next:hover,
+   .owl-carousel .owl-nav button.owl-prev:hover {
+       background: rgba(0, 0, 0, 0.8) !important;
+   }
+   .owl-dots {
+       margin-top: 20px;
+   }
+   .owl-dot span {
+       background: #ccc !important;
+   }
+   .owl-dot.active span,
+   .owl-dot:hover span {
+       background: #00c6a7 !important;
+   }
+   </style>
+
 </head>
 
 <body id="top">
@@ -209,163 +302,139 @@
 
    		<div class="row portfolio-content">
 
-   			<div class="col-twelve">
+   		<div class="col-twelve">
 
-   			<!-- portfolio-wrapper -->
-	         <div id="folio-wrapper" class="block-1-2 block-mob-full stack">
+   		<!-- portfolio-carousel -->
+   		<div id="folio-carousel" class="owl-carousel portfolio-slider">
 
-	         <div class="bgrid folio-item">
-	        		<div class="item-wrap">
-	        		<img src="images/portfolio/Disqualify.png" alt="Lead Disqualification">
-	        		<a href="#modal-01" class="overlay">	                			
-	                    <div class="folio-item-table">
-	                   	<div class="folio-item-cell">
-					    	<h3 class="folio-title">Lead Disqualification</h3>	    			
-					    	<span class="folio-types">
-					    	  Workflow Automation
-					    	</span>
-					    	</div>    					
-	                    </div>                   
-	                 </a>
-	        		</div>	   		
-	        		</div> <!-- /folio-item -->
+   		<div class="folio-item">
+   		<div class="item-wrap">
+   		<img src="images/portfolio/Disqualify.png" alt="Lead Disqualification">
+   		<a href="#modal-01" class="overlay">	                			
+   		<div class="folio-item-table">
+   		<div class="folio-item-cell">
+   		<h3 class="folio-title">Lead Disqualification</h3>	    			
+   		<span class="folio-types">
+   		Workflow Automation
+   		</span>
+   		</div>    					
+   		</div>                   
+   		</a>
+   		</div>	   		
+   		</div> <!-- /folio-item -->
 
-	        		<div class="bgrid folio-item">
-	        		<div class="item-wrap">
-	        		<img src="images/portfolio/Calendar Automation.png" alt="Calendar Automation">
-	        		<a href="#modal-02" class="overlay">	                		
-	                    <div class="folio-item-table">
-	                   	<div class="folio-item-cell">
-	                    	<h3 class="folio-title">Calendar Automation</h3>	    			
-					    	<span class="folio-types">
-					    	  Booking & Reminders
-					    	</span>	    			
-					    	</div> 	                    
-	                    </div>                   
-	                 </a>
-	        		</div>
-	        		</div> <!-- /folio-item -->
+   		<div class="folio-item">
+   		<div class="item-wrap">
+   		<img src="images/portfolio/Calendar Automation.png" alt="Calendar Automation">
+   		<a href="#modal-02" class="overlay">	                		
+   		<div class="folio-item-table">
+   		<div class="folio-item-cell">
+   		<h3 class="folio-title">Calendar Automation</h3>	    			
+   		<span class="folio-types">
+   		Booking & Reminders
+   		</span>	    			
+   		</div> 	                    
+   		</div>                   
+   		</a>
+   		</div>
+   		</div> <!-- /folio-item -->
 
-	            <div class="bgrid folio-item">
-	        		<div class="item-wrap">
-	        		<img src="images/portfolio/Consolidata.png" alt="AI-Powered Chat Bot">
-	        		<a href="#modal-03" class="overlay">	                		
-	                    <div class="folio-item-table">
-	                   	<div class="folio-item-cell">
-	                    	<h3 class="folio-title">AI-Powered Chat Bot</h3>	    			
-					    	<span class="folio-types">
-					    	  AI Lead Qualification
-					    	</span>	    			
-					    	</div> 	                    
-	                    </div>                   
-	                 </a>
-	        		</div>
-	        		</div> <!-- /folio-item -->
+   		<div class="folio-item">
+   		<div class="item-wrap">
+   		<img src="images/portfolio/Consolidata.png" alt="AI-Powered Chat Bot">
+   		<a href="#modal-03" class="overlay">	                		
+   		<div class="folio-item-table">
+   		<div class="folio-item-cell">
+   		<h3 class="folio-title">AI-Powered Chat Bot</h3>	    			
+   		<span class="folio-types">
+   		AI Lead Qualification
+   		</span>	    			
+   		</div> 	                    
+   		</div>                   
+   		</a>
+   		</div>
+   		</div> <!-- /folio-item -->
 
-	            <div class="bgrid folio-item">
-	        		<div class="item-wrap">
-	        		<img src="images/portfolio/Long Term Nurture Sequence.png" alt="Long Term Nurture Sequence">
-	        		<a href="#modal-04" class="overlay">	                	
-	                    <div class="folio-item-table">
-	                   	<div class="folio-item-cell">
-	                    	<h3 class="folio-title">Long Term Nurture Sequence</h3>	    			
-					    	<span class="folio-types">
-					    	  Re-Engagement Automation
-					    	</span>	    			
-					    	</div>  
-	                    </div>                   
-	                 </a>
-	        		</div>
-	        		</div> <!-- /folio-item>       
+   		<div class="folio-item">
+   		<div class="item-wrap">
+   		<img src="images/portfolio/Long Term Nurture Sequence.png" alt="Long Term Nurture Sequence">
+   		<a href="#modal-04" class="overlay">	                	
+   		<div class="folio-item-table">
+   		<div class="folio-item-cell">
+   		<h3 class="folio-title">Long Term Nurture Sequence</h3>	    			
+   		<span class="folio-types">
+   		Re-Engagement Automation
+   		</span>	    			
+   		</div>  
+   		</div>                   
+   		</a>
+   		</div>
+   		</div> <!-- /folio-item -->
 
-	            <!-- modal popups - begin
-	            ============================================================= -->
-	            <div id="modal-01" class="popup-modal slider mfp-hide">	
-
-	    			 <div class="media">
-	    				<img src="images/portfolio/modals/Disqualify.png" alt="Disqualification" />
-	    			 </div>     	
-
-			   <div class="description-box">
-			      <h4>Lead Disqualification</h4>	    		
-			      <p>An automation that filters out leads that don't match the client's ideal customer profile. Based on the operator's decision, the workflow tags the contact, routes it to the right pipeline stage, and sends a polite decline message — keeping your database clean and your active leads prioritized.</p>
-
-			      <div class="categories">Workflow Automation</div>	   			
-			   </div>
-
-		         <div class="link-box">
-			      <a href="#" class="popup-modal-dismiss">Close</a>
-		         </div>	    	
-
-			   </div> <!-- /modal-01 -->
-
-			   <div id="modal-02" class="popup-modal slider mfp-hide">	
-
-	    			 <div class="media">
-	    				<img src="images/portfolio/modals/Calendar Automation.png" alt="Calendar" />
-	    			 </div>     	
-
-			   <div class="description-box">
-			      <h4>Calendar Automation</h4>	    		
-			      <p>When a lead books through your GHL calendar, this automation sends an instant confirmation SMS and email, adds the event to your team's Google Calendar, and schedules a 24-hour reminder. Reduces no-shows and keeps your dispatch team in sync.</p>
-
-			      <div class="categories">Booking & Reminders</div>	   			
-			   </div>
-
-		         <div class="link-box">
-			      <a href="#" class="popup-modal-dismiss">Close</a>
-		         </div>	    	
-
-			   </div> <!-- /modal-02 -->
-
-			   <div id="modal-03" class="popup-modal slider mfp-hide">	
-
-	    			 <div class="media">
-	    				<img src="images/portfolio/modals/Consolidata.png" alt="AI-Powered" />
-	    			 </div>     	
-
-			   <div class="description-box">
-			      <h4>AI-Powered Chat Bot</h4>	    		
-			      <p>An AI chatbot trained on your services and pricing that answers lead questions in real-time, qualifies them by service type and budget, and books appointments directly into your GHL calendar. Works 24/7 so you capture leads even after hours.</p>
-
-			      <div class="categories">AI Lead Qualification</div>	   			
-			   </div>
-
-		         <div class="link-box">
-			      <a href="#" class="popup-modal-dismiss">Close</a>
-		         </div>	    	
-
-			   </div> <!-- /modal-03 -->
-
-			   <div id="modal-04" class="popup-modal slider mfp-hide">	
-
-	    			 <div class="media">
-	    				<img src="images/portfolio/modals/Long Term Nurture Sequence.png" alt="Long Term Nurture Sequence" />
-	    			 </div>     	
-
-			   <div class="description-box">
-			      <h4>Long Term Nurture Sequence</h4>	    		
-			      <p>An automated email and SMS campaign that re-engages leads who didn't book on the first touch. Sends helpful tips, seasonal promotions, and social proof at strategic intervals — warming them up until they're ready to call.</p>
-
-			      <div class="categories">Re-Engagement Automation</div>	   			
-			   </div>
-
-		         <div class="link-box">
-			      <a href="#" class="popup-modal-dismiss">Close</a>
-		         </div>	    	
-
-			   </div> <!-- /modal-04 -->
-
-
-			   <!-- modal popups - end
-	            ============================================================= -->
-
-	         </div> <!-- /portfolio-wrapper --> 
+   		</div> <!-- /folio-carousel --> 
 
    		</div>  <!-- /twelve -->   
 
    		</div> <!-- /portfolio-content -->   	
-	</section> <!-- /portfolio --> 
+
+   			<!-- Modal Popups -->
+   			<div id="modal-01" class="popup-modal slider mfp-hide">
+	   <div class="media">
+	  		<img src="images/portfolio/modals/Disqualify.png" alt="Disqualification" />
+	   </div>
+	   <div class="description-box">
+	      <h4>Lead Disqualification</h4>
+	      <p>An automation that filters out leads that don't match the client's ideal customer profile. Based on the operator's decision, the workflow tags the contact, routes it to the right pipeline stage, and sends a polite decline message — keeping your database clean and your active leads prioritized.</p>
+	      <div class="categories">Workflow Automation</div>
+	   </div>
+	   <div class="link-box">
+	      <a href="#" class="popup-modal-dismiss">Close</a>
+	   </div>
+   			</div> <!-- /modal-01 -->
+
+   			<div id="modal-02" class="popup-modal slider mfp-hide">
+	   <div class="media">
+	  		<img src="images/portfolio/modals/Calendar Automation.png" alt="Calendar" />
+	   </div>
+	   <div class="description-box">
+	      <h4>Calendar Automation</h4>
+	      <p>When a lead books through your GHL calendar, this automation sends an instant confirmation SMS and email, adds the event to your team's Google Calendar, and schedules a 24-hour reminder. Reduces no-shows and keeps your dispatch team in sync.</p>
+	      <div class="categories">Booking & Reminders</div>
+	   </div>
+	   <div class="link-box">
+	      <a href="#" class="popup-modal-dismiss">Close</a>
+	   </div>
+   			</div> <!-- /modal-02 -->
+
+   			<div id="modal-03" class="popup-modal slider mfp-hide">
+	   <div class="media">
+	  		<img src="images/portfolio/modals/Consolidata.png" alt="AI-Powered" />
+	   </div>
+	   <div class="description-box">
+	      <h4>AI-Powered Chat Bot</h4>
+	      <p>An AI chatbot trained on your services and pricing that answers lead questions in real-time, qualifies them by service type and budget, and books appointments directly into your GHL calendar. Works 24/7 so you capture leads even after hours.</p>
+	      <div class="categories">AI Lead Qualification</div>
+	   </div>
+	   <div class="link-box">
+	      <a href="#" class="popup-modal-dismiss">Close</a>
+	   </div>
+   			</div> <!-- /modal-03 -->
+
+   			<div id="modal-04" class="popup-modal slider mfp-hide">
+	   <div class="media">
+	  		<img src="images/portfolio/modals/Long Term Nurture Sequence.png" alt="Long Term Nurture Sequence" />
+	   </div>
+	   <div class="description-box">
+	      <h4>Long Term Nurture Sequence</h4>
+	      <p>An automated email and SMS campaign that re-engages leads who didn't book on the first touch. Sends helpful tips, seasonal promotions, and social proof at strategic intervals — warming them up until they're ready to call.</p>
+	      <div class="categories">Re-Engagement Automation</div>
+	   </div>
+	   <div class="link-box">
+	      <a href="#" class="popup-modal-dismiss">Close</a>
+	   </div>
+   			</div> <!-- /modal-04 -->
+
+   		</section> <!-- /portfolio -->
 	
 	
 	<!-- services Section
@@ -506,6 +575,27 @@
    <script src="js/jquery-2.1.3.min.js"></script>
    <script src="js/plugins.js"></script>
    <script src="js/main.js"></script>
+
+   <!-- Portfolio Carousel Initialization -->
+   <script>
+   jQuery(document).ready(function($) {
+       $('#folio-carousel').owlCarousel({
+           items: 1,
+           loop: true,
+           margin: 0,
+           nav: true,
+           dots: true,
+           autoplay: true,
+           autoplayTimeout: 5000,
+           navText: ["<i class='fa fa-chevron-left'></i>", "<i class='fa fa-chevron-right'></i>"],
+           responsive: {
+               0: { items: 1 },
+               768: { items: 1 },
+               1000: { items: 1 }
+           }
+       });
+   });
+   </script>
 
 </body>
 
