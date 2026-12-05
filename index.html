@@ -26,8 +26,111 @@
 	<script src="js/modernizr.js"></script>
 	<script src="js/pace.min.js"></script>
 
-   <!-- Portfolio Carousel Styles -->
+   <!-- Smooth Scroll & Fade Animations -->
    <style>
+   html {
+       scroll-behavior: smooth;
+   }
+   body {
+       overflow-x: hidden;
+   }
+   /* Fade-in animation base */
+   .fade-in {
+       opacity: 0;
+       transform: translateY(40px);
+       transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+                   transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+       will-change: opacity, transform;
+   }
+   .fade-in.visible {
+       opacity: 1;
+       transform: translateY(0);
+   }
+   /* Stagger children */
+   .fade-in .col-six,
+   .fade-in .col-twelve {
+       opacity: 0;
+       transform: translateY(30px);
+       transition: opacity 0.6s ease, transform 0.6s ease;
+   }
+   .fade-in.visible .col-six,
+   .fade-in.visible .col-twelve {
+       opacity: 1;
+       transform: translateY(0);
+   }
+   /* Stagger delays for children */
+   .fade-in.visible .col-six:nth-child(1) { transition-delay: 0.1s; }
+   .fade-in.visible .col-six:nth-child(2) { transition-delay: 0.2s; }
+   .fade-in.visible .col-twelve:nth-child(1) { transition-delay: 0.1s; }
+   /* Section fade */
+   section {
+       opacity: 0;
+       transform: translateY(50px);
+       transition: opacity 0.8s ease, transform 0.8s ease;
+   }
+   section.fade-in.visible {
+       opacity: 1;
+       transform: translateY(0);
+   }
+   /* Service cards stagger */
+   .service {
+       opacity: 0;
+       transform: translateY(20px);
+       transition: opacity 0.5s ease, transform 0.5s ease;
+   }
+   .fade-in.visible .service:nth-child(1) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
+   .fade-in.visible .service:nth-child(2) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
+   .fade-in.visible .service:nth-child(3) { transition-delay: 0.3s; opacity: 1; transform: translateY(0); }
+   .fade-in.visible .service:nth-child(4) { transition-delay: 0.4s; opacity: 1; transform: translateY(0); }
+   .fade-in.visible .service:nth-child(5) { transition-delay: 0.5s; opacity: 1; transform: translateY(0); }
+   /* Skill bars stagger */
+   .skill-bars li {
+       opacity: 0;
+       transform: translateX(-20px);
+       transition: opacity 0.5s ease, transform 0.5s ease;
+   }
+   .fade-in.visible .skill-bars li:nth-child(1) { transition-delay: 0.1s; opacity: 1; transform: translateX(0); }
+   .fade-in.visible .skill-bars li:nth-child(2) { transition-delay: 0.2s; opacity: 1; transform: translateX(0); }
+   .fade-in.visible .skill-bars li:nth-child(3) { transition-delay: 0.3s; opacity: 1; transform: translateX(0); }
+   .fade-in.visible .skill-bars li:nth-child(4) { transition-delay: 0.4s; opacity: 1; transform: translateX(0); }
+   .fade-in.visible .skill-bars li:nth-child(5) { transition-delay: 0.5s; opacity: 1; transform: translateX(0); }
+   /* Portfolio items stagger */
+   .folio-item {
+       opacity: 0;
+       transform: scale(0.95);
+       transition: opacity 0.6s ease, transform 0.6s ease;
+   }
+   .fade-in.visible .folio-item:nth-child(1) { transition-delay: 0.1s; opacity: 1; transform: scale(1); }
+   .fade-in.visible .folio-item:nth-child(2) { transition-delay: 0.2s; opacity: 1; transform: scale(1); }
+   .fade-in.visible .folio-item:nth-child(3) { transition-delay: 0.3s; opacity: 1; transform: scale(1); }
+   .fade-in.visible .folio-item:nth-child(4) { transition-delay: 0.4s; opacity: 1; transform: scale(1); }
+   /* Contact info stagger */
+   .col-four {
+       opacity: 0;
+       transform: translateY(20px);
+       transition: opacity 0.5s ease, transform 0.5s ease;
+   }
+   .fade-in.visible .col-four:nth-child(1) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
+   .fade-in.visible .col-four:nth-child(2) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
+   .fade-in.visible .col-four:nth-child(3) { transition-delay: 0.3s; opacity: 1; transform: translateY(0); }
+   /* Button animation */
+   .button {
+       opacity: 0;
+       transform: translateY(15px);
+       transition: opacity 0.5s ease, transform 0.5s ease;
+   }
+   .fade-in.visible .button { transition-delay: 0.4s; opacity: 1; transform: translateY(0); }
+   /* Intro hero animation */
+   .intro-content > .row > .col-twelve {
+       opacity: 0;
+       transform: translateY(30px);
+       transition: opacity 0.8s ease, transform 0.8s ease;
+   }
+   .fade-in.visible .intro-content > .row > .col-twelve {
+       opacity: 1;
+       transform: translateY(0);
+   }
+   /* Portfolio slider items */
    .portfolio-slider .folio-item {
        text-align: center;
        padding: 20px;
@@ -200,7 +303,7 @@
 
 	<!-- intro section
    ================================================== -->
-   <section id="intro">   
+   <section id="intro" class="fade-in">
 
    	<div class="intro-overlay"></div>	   
 
@@ -235,7 +338,7 @@
 
    <!-- about section
    ================================================== -->
-   <section id="about">  
+   <section id="about" class="fade-in">  
 
    	<div class="row section-intro">
    		<div class="col-twelve">
@@ -315,7 +418,7 @@
 
 	<!-- Portfolio Section
    ================================================== -->
-	<section id="portfolio">
+	<section id="portfolio" class="fade-in">
 
 		<div class="row section-intro">
   	 		<div class="col-twelve">
@@ -467,7 +570,7 @@
 	
 	<!-- services Section
    ================================================== -->
-	<section id="services">
+	<section id="services" class="fade-in">
 
 		<div class="overlay"></div>
 
@@ -548,7 +651,7 @@
 		
 	</section> <!-- /services -->	 
 
-   	<div class="row contact-info" id="contact">
+   	<div class="row contact-info fade-in" id="contact">
 
    		<div class="col-four tab-full">
 
@@ -623,6 +726,48 @@
            }
        });
    });
+   </script>
+
+   <!-- Smooth Scroll & Fade Animation Script -->
+   <script>
+   (function() {
+       // Intersection Observer for fade-in animations
+       const observerOptions = {
+           root: null,
+           rootMargin: '0px 0px -100px 0px',
+           threshold: 0.1
+       };
+
+       const observer = new IntersectionObserver(function(entries) {
+           entries.forEach(function(entry) {
+               if (entry.isIntersecting) {
+                   entry.target.classList.add('visible');
+                   observer.unobserve(entry.target);
+               }
+           });
+       }, observerOptions);
+
+       // Observe all fade-in elements
+       document.querySelectorAll('.fade-in').forEach(function(el) {
+           observer.observe(el);
+       });
+
+       // Smooth scroll for anchor links
+       document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+           anchor.addEventListener('click', function(e) {
+               const targetId = this.getAttribute('href');
+               if (targetId === '#') return;
+               const target = document.querySelector(targetId);
+               if (target) {
+                   e.preventDefault();
+                   target.scrollIntoView({
+                       behavior: 'smooth',
+                       block: 'start'
+                   });
+               }
+           });
+       });
+   })();
    </script>
 
 </body>
